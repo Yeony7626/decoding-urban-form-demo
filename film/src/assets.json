@@ -1,0 +1,23 @@
+{
+  "graphsim.mp4": {
+    "h": 1080,
+    "mime": "video/mp4",
+    "note": "screen recording of the R1-1 knowledge graph envelope viewer, 0-20.6 s",
+    "ref": "/_blob/2aee064dc5b8472edf863b9a48b3936e",
+    "w": 1920
+  },
+  "planner.mp4": {
+    "h": 1080,
+    "mime": "video/mp4",
+    "note": "screen recording of the live tool as deployed, scenario 2 planner: both block faces of W 20th Ave (23 lots), rezone to RT-7 then C-2C, 0-44.2 s",
+    "ref": "/_blob/29debe5b7df44943367959d80f371283",
+    "w": 1920
+  },
+  "resident.mp4": {
+    "h": 1080,
+    "mime": "video/mp4",
+    "note": "screen recording of the live tool, scenario 1 resident, 0-46.7 s",
+    "ref": "/_blob/36aafa1758df2aacc47a1aea7840b6fd",
+    "w": 1920
+  }
+}

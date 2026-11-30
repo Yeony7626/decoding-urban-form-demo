@@ -1,0 +1,108 @@
+{
+  "v": 1,
+  "stage": "final",
+  "lang": "en",
+  "look": "Drawing set: black and white architectural linework on white, isometric lot and envelope, monospaced annotations, a title strip on every frame; blue marks what the tool computes today, dashed orange marks future development. Lines draw on, slow camera pushes. Plain.",
+  "palettes": [
+    [
+      "#FFFFFF",
+      "#1F4DFF",
+      "#111111",
+      "#FF5F15"
+    ]
+  ],
+  "theirs": 1,
+  "width": 1920,
+  "height": 1080,
+  "fps": 60,
+  "background": "#FFFFFF",
+  "fonts": {
+    "display": "space-grotesk",
+    "sans": {
+      "family": "Inter",
+      "or": "instrument-sans"
+    },
+    "mono": {
+      "family": "IBM Plex Mono",
+      "or": "dm-mono",
+      "weights": [
+        400,
+        500
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "intro",
+      "name": "Title",
+      "dur": 9,
+      "desc": "Title over a 3D urban massing of a Vancouver-like city: the blue W 20th Ave envelopes rise among cream houses, rose commercial streets and towers, parks and the downtown skyline across the water, while traffic moves; the title reads Decoding Urban Form, zoning made visible, testable and computable, by GenEnv."
+    },
+    {
+      "id": "page",
+      "name": "The rule as written",
+      "dur": 20,
+      "desc": "A by-law page for District Schedule R1-1 settles on a pile; a blue marker draws beside clause 3.2.2.4 Front yard and a leader reads One clause, one number while the camera drifts in."
+    },
+    {
+      "id": "ghost",
+      "name": "Numbers without form",
+      "dur": 15,
+      "desc": "An isometric lot draws on and gains dimension lines and labels, front yard in blue, but the building stays a grey dashed ghost: every number is defined, the building is not."
+    },
+    {
+      "id": "decode",
+      "name": "Policy to impact",
+      "dur": 20,
+      "desc": "The title Decoding Urban Form lands, then three columns: the front yard clause, the blue envelope rising on the lot, and the figures for 433 W 20th Ave."
+    },
+    {
+      "id": "resident",
+      "name": "Resident demo",
+      "dur": 46.6,
+      "desc": "Screen recording of the live tool under the card What could be built on the lot next door: a resident searches 433 W 20th Ave, sees the R1-1 envelope, what can be built, the clause checks, shadow, the TOA rings and the R1-1 rule engine."
+    },
+    {
+      "id": "planner",
+      "name": "Planner demo",
+      "dur": 44.2,
+      "desc": "Screen recording of the live tool as deployed under the card What would two different zonings build on W 20th Ave: a planner outlines both block faces of W 20th Ave along their lot lines (23 lots) and loads the baseline (29.4k m², ~294 homes), then rezones the street to RT-7 (the tool rebuilds every lot as multiple dwellings; it does not count this move's homes yet) and then to C-2C (larger mixed-use blocks; ~337 homes, +4,346 m², +15%). The camera moves in on the street for each, with a result card, and reads the C-2C figures; the ledger keeps both moves."
+    },
+    {
+      "id": "impact",
+      "name": "What a change does",
+      "dur": 26,
+      "desc": "An impact panel for the two W 20th Ave rezonings (23 lots) in three columns. Housing and form: homes about 294 today and about 337 with C-2C; floor area +4,350 m² with C-2C; homes with RT-7 marked next (the tool does not count them yet); 23 of 23 lots; every value traced to its clause. Environment and Community columns: blue rows measured in the tool today, dashed orange rows next."
+    },
+    {
+      "id": "graph",
+      "name": "One graph path",
+      "dur": 25,
+      "desc": "A grey knowledge graph settles in and one path draws in blue from clause 3.2.2.4 to the minimum front yard rule, its parameter and the envelope; then a Q8 change to that clause lights the nodes it affects."
+    },
+    {
+      "id": "graphsim",
+      "name": "Graph drives massing",
+      "dur": 20.5,
+      "desc": "Screen recording of the R1-1 knowledge graph beside its live 3D envelope: the Fourplex is picked, the front yard moved from 4.9 to 8 m, then the height pushed past 11.5 m so the massing and the clause R1-1 3.1.2.5 turn red, then brought back within limits."
+    },
+    {
+      "id": "scale",
+      "name": "Lot to city",
+      "dur": 30,
+      "desc": "An isometric 3D city pulls back in steps: the 433 W 20th Ave envelope and house in blue, the street of envelopes, a neighbourhood of houses where walking catchments draw in as dashed rings (400 m to rapid transit, 400 m to a park, 500 m to a school), then a structured city coloured by land use with a City performance panel: homes within reach of transit and parks, sunlight on streets and parks, tree canopy, carbon and energy per new home, stormwater and green space; all marked as next."
+    },
+    {
+      "id": "loop",
+      "name": "Planning with the tool",
+      "dur": 30,
+      "desc": "A planning loop draws step by step: Propose, Test, Compare in blue, Discuss and Decide in black; at Compare an illustrative card compares option A and B on homes near transit, sun on parks, tree canopy kept, carbon per home and walk to a park; the line reads options seen, measured and discussed before anything is built."
+    },
+    {
+      "id": "close",
+      "name": "Title card",
+      "dur": 11,
+      "desc": "On black, a small envelope draws in white with a blue roof; Decoding Urban Form, its closing line and the tool's address fade up."
+    }
+  ]
+}

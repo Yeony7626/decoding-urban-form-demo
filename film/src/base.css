@@ -1,0 +1,13 @@
+#stage { --ground:#FFFFFF; --main:#1F4DFF; --second:#111111; --accent:#FF5F15; color:var(--second); font-family:var(--sans, system-ui, sans-serif) }
+#stage { --grey:color-mix(in srgb, var(--second) 45%, var(--ground)); --hair:color-mix(in srgb, var(--second) 14%, var(--ground)); --bar:color-mix(in srgb, var(--second) 20%, var(--ground)); --paper:color-mix(in srgb, var(--second) 5%, var(--ground)); --tint:color-mix(in srgb, var(--main) 9%, transparent); --tint2:color-mix(in srgb, var(--main) 55%, transparent) }
+.ground { position:absolute; inset:0; background:var(--ground) }
+.words { position:absolute; margin:0; display:flex; flex-direction:column; gap:18px } .words > * { margin:0 }
+.line { font-family:var(--display, var(--sans, system-ui, sans-serif)); font-size:48px; line-height:1.1; font-weight:700 }
+.m { font-family:var(--mono, ui-monospace, monospace); letter-spacing:.08em; text-transform:uppercase }
+.d { font-family:var(--display, var(--sans, system-ui, sans-serif)); font-weight:700; letter-spacing:-.01em }
+.cam { position:absolute; inset:0; transform-origin:50% 50% }
+.art { position:absolute; left:0; top:0; width:1920px; height:1080px; overflow:visible }
+.u { position:absolute; left:0; top:0; width:1600px; height:900px; transform-origin:0 0; transform:scale(1.2) }
+.lab { position:absolute; line-height:1; white-space:nowrap; translate:0 -82% } .lab.mid { translate:-50% -82% } .lab.end { translate:-100% -82% }
+.g { color:var(--grey) } .b { color:var(--main) } .o { color:var(--accent) } .w { color:var(--ground) }
+.strip { position:absolute; left:0; right:0; bottom:0; height:64px; border-top:1px solid var(--second); background:var(--ground); display:flex; justify-content:space-between; align-items:center; padding:0 48px; font-size:17px }

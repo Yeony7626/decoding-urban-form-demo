@@ -1,0 +1,403 @@
+<title>Decoding Urban Form Storyboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: drawing-set storyboard — numbered sheets, frame left, notes right; frames are fixed black/white linework with two signal colours */
+:root {
+  --bg: #fafafa; --fg: #111111; --muted: #6b6b6b; --rule: #dcdcdc; --accent: #1f4dff;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0e0e0e; --fg: #f2f2f2; --muted: #9a9a9a; --rule: #2c2c2c; --accent: #6f8cff; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #0e0e0e; --fg: #f2f2f2; --muted: #9a9a9a; --rule: #2c2c2c; --accent: #6f8cff; color-scheme: dark }
+
+body { background: var(--bg); color: var(--fg); font: 15px/1.55 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 48px 72px; }
+.wrap { max-width: 1200px; margin: 0 auto; display: grid; gap: 0; }
+header { padding-bottom: 28px; border-bottom: 1px solid var(--fg); display: grid; gap: 10px; }
+.eyebrow { font: 500 12px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+header h1 { font: 700 clamp(28px, 4.2vw, 44px)/1.05 var(--font-display); margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+header p { margin: 0; color: var(--muted); max-width: 70ch; }
+.key { display: flex; flex-wrap: wrap; gap: 8px 22px; font: 12px/1.4 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+.key span { display: inline-flex; align-items: center; gap: 8px; }
+.key i { width: 18px; height: 0; border-top: 3px solid; display: inline-block; }
+
+.sheet { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 28px; padding-block: 28px; border-bottom: 1px solid var(--rule); align-items: start; }
+.sheet svg { width: 100%; height: auto; display: block; outline: 1px solid var(--rule); }
+.notes { display: grid; gap: 12px; min-width: 0; }
+.tc { font: 500 12px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums; display: flex; gap: 12px; }
+.tc b { color: var(--fg); font-weight: 500; }
+.notes h2 { font: 700 22px/1.15 var(--font-display); margin: 0; text-wrap: balance; }
+.vo { margin: 0; color: var(--muted); }
+.vo::before { content: "VO  "; font: 500 11px var(--font-mono); letter-spacing: .1em; color: var(--fg); }
+.motion { margin: 0; font-size: 14px; }
+.motion::before { content: "MOTION  "; font: 500 11px var(--font-mono); letter-spacing: .1em; }
+.open { padding-top: 28px; display: grid; gap: 8px; }
+.open h2 { font: 700 20px/1.2 var(--font-display); margin: 0; }
+.open ul { margin: 0; padding-left: 18px; color: var(--muted); }
+@media (max-width: 860px) { .sheet { grid-template-columns: minmax(0, 1fr); } }
+
+/* frame internals: fixed drawing palette */
+.fr text { font-family: var(--font-body); fill: #111; }
+.fr .m { font-family: var(--font-mono); letter-spacing: .08em; }
+.fr .d { font-family: var(--font-display); font-weight: 700; }
+.fr .g { fill: #8a8a8a; }
+.fr .b { fill: #1f4dff; }
+.fr .o { fill: #ff5f15; }
+.fr .w { fill: #fff; }
+.env-line { stroke: var(--envstroke, #111); stroke-width: 2; fill: none; stroke-dasharray: var(--envdash, none); stroke-linejoin: round; }
+.env-face { fill: var(--envfill, none); }
+.lot-line { stroke: var(--lotstroke, #111); stroke-width: 1.5; fill: none; }
+.hid { stroke: var(--envstroke, #111); stroke-width: 1.2; stroke-dasharray: 5 6; opacity: .45; fill: none; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<!-- shared drawing: typical R1-1 lot + envelope, isometric, 1 m = 12 px -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="lotAxo">
+      <polygon class="lot-line" points="800,330 903.9,390 519.4,612 415.6,552"/>
+      <path class="hid" d="M739.7 379.2L818.7 424.8M739.7 379.2L500.8 517.2M739.7 379.2V241.2"/>
+      <polygon class="env-face" points="739.7,241.2 818.7,286.8 579.7,424.8 500.8,379.2"/>
+      <polygon class="env-line" points="818.7,424.8 579.7,562.8 579.7,424.8 818.7,286.8"/>
+      <polygon class="env-line" points="579.7,562.8 500.8,517.2 500.8,379.2 579.7,424.8"/>
+      <polygon class="env-line" points="739.7,241.2 818.7,286.8 579.7,424.8 500.8,379.2"/>
+    </g>
+    <marker id="tk" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="10" markerHeight="10" orient="auto"><path d="M2 8L8 2" stroke="#111" stroke-width="1.4"/></marker>
+    <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10" fill="none" stroke="#111" stroke-width="1.6"/></marker>
+    <marker id="arwB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10" fill="none" stroke="#1f4dff" stroke-width="1.8"/></marker>
+    <pattern id="blocks" width="160" height="90" patternUnits="userSpaceOnUse"><rect x="8" y="8" width="144" height="74" fill="none" stroke="#111" stroke-width=".9"/></pattern>
+    <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#111" stroke-width="1"/></pattern>
+  </defs>
+</svg>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Demo video · graphics storyboard · v2</div>
+  <h1>Decoding Urban Form</h1>
+  <p>Key frames for the animated sections and the overlay used on tool recordings. Drawn as black and white linework, like an architectural drawing set, with two signal colours that carry meaning across the whole video.</p>
+  <div class="key">
+    <span><i style="border-color:#111"></i>context · linework</span>
+    <span><i style="border-color:#1f4dff"></i>what the tool computes today</span>
+    <span><i style="border-color:#ff5f15;border-top-style:dashed"></i>future development</span>
+  </div>
+</header>
+
+<!-- 01 -->
+<section class="sheet">
+<svg class="fr" viewBox="0 0 1600 900" role="img" aria-label="By-law page with the height clause marked">
+  <rect width="1600" height="900" fill="#f1f1f1"/>
+  <rect x="470" y="56" width="660" height="760" fill="#fff" stroke="#111" stroke-width="1"/>
+  <text x="520" y="110" class="m g" font-size="15">ZONING AND DEVELOPMENT BY-LAW</text>
+  <text x="520" y="136" class="m" font-size="15">DISTRICT SCHEDULE R1-1</text>
+  <path d="M520 160H1080" stroke="#111"/>
+  <g font-size="16" font-weight="600">
+    <text x="520" y="206" class="m" font-weight="400">4.1</text><text x="590" y="206">Floor space ratio</text>
+    <text x="520" y="330" class="m" font-weight="400">4.2</text><text x="590" y="330">Height</text>
+    <text x="520" y="496" class="m" font-weight="400">4.3</text><text x="590" y="496">Front yard</text>
+    <text x="520" y="616" class="m" font-weight="400">4.4</text><text x="590" y="616">Side yards</text>
+    <text x="520" y="736" class="m" font-weight="400">4.5</text><text x="590" y="736">Rear yard</text>
+  </g>
+  <g fill="#cfcfcf">
+    <rect x="590" y="224" width="470" height="5"/><rect x="590" y="242" width="440" height="5"/><rect x="590" y="260" width="480" height="5"/><rect x="590" y="278" width="260" height="5"/>
+    <rect x="590" y="514" width="460" height="5"/><rect x="590" y="532" width="420" height="5"/><rect x="590" y="550" width="300" height="5"/>
+    <rect x="590" y="634" width="470" height="5"/><rect x="590" y="652" width="390" height="5"/><rect x="590" y="670" width="440" height="5"/>
+    <rect x="590" y="754" width="430" height="5"/><rect x="590" y="772" width="250" height="5"/>
+  </g>
+  <rect x="574" y="344" width="506" height="104" fill="#1f4dff" opacity=".07"/>
+  <rect x="574" y="344" width="4" height="104" fill="#1f4dff"/>
+  <text x="594" y="378" font-size="17">Building height must not exceed __ m,</text>
+  <text x="594" y="404" font-size="17">measured from base surface, except …</text>
+  <text x="594" y="432" class="m g" font-size="13">[ real clause text inserted at build ]</text>
+  <path d="M1080 396H1230" stroke="#1f4dff" stroke-width="1.5"/>
+  <text x="1240" y="390" class="m b" font-size="15">ONE CLAUSE</text>
+  <text x="1240" y="412" class="m b" font-size="15">ONE NUMBER</text>
+  <path d="M0 846H1600" stroke="#111" stroke-width=".8"/>
+  <text x="40" y="878" class="m" font-size="14">DECODING URBAN FORM</text>
+  <text x="1560" y="878" class="m" font-size="14" text-anchor="end">01 · PROBLEM</text>
+</svg>
+<div class="notes">
+  <div class="tc"><b>01</b> 0:00–0:20 · Problem</div>
+  <h2>The rule as written</h2>
+  <p class="vo">“…written as legal text, across hundreds of pages of by-law.”</p>
+  <p class="motion">pages slide past and settle; the blue marker draws down beside 4.2 and the leader extends out. Only element in colour.</p>
+</div>
+</section>
+
+<!-- 02 -->
+<section class="sheet">
+<svg class="fr" viewBox="0 0 1600 900" role="img" aria-label="Lot drawing with dimensions but only a ghost of the building">
+  <rect width="1600" height="900" fill="#fff"/>
+  <g transform="translate(140 30)" style="--envstroke:#9a9a9a; --envdash:6 7">
+    <use href="#lotAxo"/>
+    <!-- height dim -->
+    <path d="M830 286.8H880M830 424.8H880" stroke="#1f4dff" stroke-width="1"/>
+    <path d="M868 286.8V424.8" stroke="#1f4dff" stroke-width="1.6" marker-start="url(#tk)" marker-end="url(#tk)"/>
+    <text x="896" y="350" class="m b" font-size="17">HEIGHT</text>
+    <text x="896" y="374" class="m b" font-size="17">__ m · 4.2</text>
+    <!-- front yard dim -->
+    <path d="M600.5 574.8L527.8 616.8" stroke="#111" stroke-width="1.4" marker-start="url(#tk)" marker-end="url(#tk)"/>
+    <path d="M564 596L520 680H400" stroke="#111" stroke-width=".8" fill="none"/>
+    <text x="400" y="706" class="m" font-size="15">FRONT YARD __ m · 4.3</text>
+    <!-- side yard -->
+    <path d="M825 428L960 500H1060" stroke="#111" stroke-width=".8" fill="none"/>
+    <text x="960" y="526" class="m" font-size="15">SIDE YARD __ m · 4.4</text>
+    <!-- fsr -->
+    <text x="180" y="300" class="m" font-size="15">FSR 0.__ · 4.1</text>
+    <text x="180" y="324" class="m g" font-size="15">FLOOR AREA __ m²</text>
+  </g>
+  <text x="800" y="790" text-anchor="middle" class="g" font-size="22">Every number is defined. The building is not.</text>
+  <path d="M0 846H1600" stroke="#111" stroke-width=".8"/>
+  <text x="40" y="878" class="m" font-size="14">DECODING URBAN FORM</text>
+  <text x="1560" y="878" class="m" font-size="14" text-anchor="end">02 · PROBLEM</text>
+</svg>
+<div class="notes">
+  <div class="tc"><b>02</b> 0:20–0:35 · Problem</div>
+  <h2>Numbers without a form</h2>
+  <p class="vo">“Zoning has enormous impact. It’s just very hard to see.”</p>
+  <p class="motion">camera moves from the page into the drawing; the blue height number carries over from 01. Dimensions draw in, the envelope stays a grey dashed ghost.</p>
+</div>
+</section>
+
+<!-- 03 -->
+<section class="sheet">
+<svg class="fr" viewBox="0 0 1600 900" role="img" aria-label="Three columns: policy, massing, impact">
+  <rect width="1600" height="900" fill="#fff"/>
+  <path d="M560 120V780M1040 120V780" stroke="#111" stroke-width=".8"/>
+  <g class="m" font-size="15">
+    <text x="80" y="150">01  POLICY</text><text x="600" y="150">02  MASSING</text><text x="1080" y="150">03  IMPACT</text>
+  </g>
+  <path d="M80 170H520M600 170H1000M1080 170H1520" stroke="#111" stroke-width=".8"/>
+  <!-- policy column -->
+  <g fill="#cfcfcf"><rect x="80" y="260" width="400" height="5"/><rect x="80" y="280" width="360" height="5"/><rect x="80" y="300" width="390" height="5"/>
+  <rect x="80" y="470" width="380" height="5"/><rect x="80" y="490" width="330" height="5"/><rect x="80" y="510" width="400" height="5"/><rect x="80" y="530" width="210" height="5"/></g>
+  <rect x="80" y="350" width="4" height="80" fill="#1f4dff"/>
+  <text x="100" y="384" font-size="20">Height must not exceed __ m</text>
+  <text x="100" y="414" class="m g" font-size="14">R1-1 · 4.2</text>
+  <!-- massing column -->
+  <g transform="translate(404 214) scale(.6)" style="--envstroke:#1f4dff; --envfill:rgba(31,77,255,.08)"><use href="#lotAxo"/></g>
+  <!-- impact column -->
+  <g font-size="19">
+    <text x="1080" y="262" class="g">Floor area</text><text x="1520" y="262" text-anchor="end" class="b" font-weight="600">+3,326 m²</text>
+    <path d="M1080 284H1520" stroke="#dcdcdc"/>
+    <text x="1080" y="326" class="g">Homes (est.)</text><text x="1520" y="326" text-anchor="end" font-weight="600">~133 → ~166</text>
+    <path d="M1080 348H1520" stroke="#dcdcdc"/>
+    <text x="1080" y="390" class="g">Lots changed</text><text x="1520" y="390" text-anchor="end" font-weight="600">16 / 32</text>
+    <path d="M1080 412H1520" stroke="#dcdcdc"/>
+  </g>
+  <text x="1080" y="450" class="m g" font-size="13">W 20TH AV · FSR 1.5 · 13.5 m</text>
+  <text x="800" y="720" text-anchor="middle" class="d" font-size="40">Decoding Urban Form</text>
+  <path d="M0 846H1600" stroke="#111" stroke-width=".8"/>
+  <text x="40" y="878" class="m" font-size="14">DECODING URBAN FORM</text>
+  <text x="1560" y="878" class="m" font-size="14" text-anchor="end">03 · WHAT IT IS</text>
+</svg>
+<div class="notes">
+  <div class="tc"><b>03</b> 0:35–0:55 · What it is</div>
+  <h2>Policy → massing → impact</h2>
+  <p class="vo">“It reads the by-law as structured rules, turns those rules into 3D massing, and measures what they allow…”</p>
+  <p class="motion">columns reveal left to right on each spoken step; the ghost from 02 resolves into the blue envelope; figures tick up. Title settles, then cut to the live tool.</p>
+</div>
+</section>
+
+<!-- 04 -->
+<section class="sheet">
+<svg class="fr" viewBox="0 0 1600 900" role="img" aria-label="Scenario overlay on a tool recording">
+  <rect width="1600" height="900" fill="#e9e9e9"/>
+  <g stroke="#d4d4d4" stroke-width="1"><path d="M0 180H1600M0 360H1600M0 540H1600M0 720H1600M200 0V900M500 0V900M800 0V900M1100 0V900M1400 0V900"/></g>
+  <text x="800" y="440" text-anchor="middle" class="m g" font-size="20">[ TOOL SCREEN RECORDING ]</text>
+  <!-- step strip -->
+  <rect x="860" y="40" width="700" height="44" fill="#fff" stroke="#111" stroke-width=".8"/>
+  <g class="m" font-size="14">
+    <text x="884" y="68" class="g">SEARCH</text><text x="976" y="68" class="g">→</text>
+    <text x="1004" y="68" class="b" font-weight="500">ENVELOPE</text><text x="1112" y="68" class="g">→</text>
+    <text x="1140" y="68" class="g">SHADOW</text><text x="1222" y="68" class="g">→</text>
+    <text x="1250" y="68" class="g">TOA</text><text x="1300" y="68" class="g">→</text>
+    <text x="1328" y="68" class="g">RULES</text>
+  </g>
+  <path d="M1004 76H1100" stroke="#1f4dff" stroke-width="2"/>
+  <!-- lower third -->
+  <rect x="40" y="672" width="900" height="140" fill="#111"/>
+  <rect x="40" y="672" width="6" height="140" fill="#1f4dff"/>
+  <text x="76" y="714" class="m w" font-size="15">SCENARIO 1 · RESIDENT</text>
+  <text x="76" y="770" class="d w" font-size="38">What could be built on the lot next door?</text>
+  <path d="M0 846H1600" stroke="#111" stroke-width=".8"/>
+  <rect y="847" width="1600" height="53" fill="#fff"/>
+  <text x="40" y="878" class="m" font-size="14">DECODING URBAN FORM</text>
+  <text x="1560" y="878" class="m" font-size="14" text-anchor="end">04 · SCENARIO OVERLAY</text>
+</svg>
+<div class="notes">
+  <div class="tc"><b>04</b> 0:55–2:50 · Scenarios 1 + 2</div>
+  <h2>Overlay for the tool recordings</h2>
+  <p class="vo">“Take a resident with a simple question: what could be built on the lot next door?”</p>
+  <p class="motion">lower third slides in for 4 s at the start of each scenario, then shrinks to the step strip, which advances as the user clicks. Scenario 2 uses the same card: “What if we allowed more homes along W 20th Ave?” with DRAW → BASELINE → CHANGE → COMPARE → DESCRIBE.</p>
+</div>
+</section>
+
+<!-- 05 -->
+<section class="sheet">
+<svg class="fr" viewBox="0 0 1600 900" role="img" aria-label="Knowledge graph with one traced path from clause to envelope">
+  <rect width="1600" height="900" fill="#fff"/>
+  <g stroke="#cfcfcf" stroke-width="1" fill="none">
+    <path d="M180 220L400 170L520 300L700 190L860 270L1050 180L1200 300L1420 210M200 700L430 630L560 740L780 670L900 760L1100 650L1250 740L1450 670M400 170L260 450M520 300L620 450M860 270L980 450M1200 300L1340 450M430 630L260 450M780 670L620 450M1100 650L980 450M1450 670L1340 450M700 190L620 450M1250 740L1340 450"/>
+  </g>
+  <g fill="#fff" stroke="#9a9a9a" stroke-width="1.2">
+    <circle cx="180" cy="220" r="7"/><circle cx="400" cy="170" r="7"/><circle cx="520" cy="300" r="7"/><circle cx="700" cy="190" r="7"/><circle cx="860" cy="270" r="7"/><circle cx="1050" cy="180" r="7"/><circle cx="1200" cy="300" r="7"/><circle cx="1420" cy="210" r="7"/>
+    <circle cx="200" cy="700" r="7"/><circle cx="430" cy="630" r="7"/><circle cx="560" cy="740" r="7"/><circle cx="780" cy="670" r="7"/><circle cx="900" cy="760" r="7"/><circle cx="1100" cy="650" r="7"/><circle cx="1250" cy="740" r="7"/><circle cx="1450" cy="670" r="7"/>
+  </g>
+  <g stroke="#1f4dff" stroke-width="2.5" fill="none" marker-end="url(#arwB)"><path d="M284 450H594"/><path d="M644 450H954"/><path d="M1004 450H1314"/></g>
+  <g>
+    <rect x="248" y="438" width="24" height="24" fill="#111"/>
+    <circle cx="620" cy="450" r="14" fill="#111"/>
+    <circle cx="980" cy="450" r="14" fill="#111"/>
+    <rect x="1328" y="438" width="24" height="24" fill="#1f4dff"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="260" y="510" class="m g" font-size="13">BYLAWSECTION</text><text x="260" y="540" font-size="22" font-weight="600">Clause 4.2</text>
+    <text x="620" y="510" class="m g" font-size="13">RULE</text><text x="620" y="540" font-size="22" font-weight="600">Max height</text>
+    <text x="980" y="510" class="m g" font-size="13">PARAMETER</text><text x="980" y="540" font-size="22" font-weight="600">height_m</text>
+    <text x="1340" y="510" class="m b" font-size="13">ENVELOPE</text><text x="1340" y="540" font-size="22" font-weight="600">per building type</text>
+  </g>
+  <text x="80" y="110" class="d" font-size="34">One path through the R1-1 knowledge graph</text>
+  <path d="M0 846H1600" stroke="#111" stroke-width=".8"/>
+  <text x="40" y="878" class="m" font-size="14">DECODING URBAN FORM</text>
+  <text x="1560" y="878" class="m" font-size="14" text-anchor="end">05 · HOW IT’S BUILT</text>
+</svg>
+<div class="notes">
+  <div class="tc"><b>05</b> 2:50–3:15 · How it’s built</div>
+  <h2>Clause → rule → parameter → envelope</h2>
+  <p class="vo">“…clauses linked to rules, rules to parameters, parameters to the building forms they permit.”</p>
+  <p class="motion">grey graph fades in; the path draws in blue, one link per spoken noun. Then cut to the live graph running Q8. Node names follow the graph’s own labels, to be matched at build.</p>
+</div>
+</section>
+
+<!-- 06 -->
+<section class="sheet">
+<svg class="fr" viewBox="0 0 1600 900" role="img" aria-label="OntoZoning layers next to this tool's layers with the added form layer">
+  <rect width="1600" height="900" fill="#fff"/>
+  <text x="80" y="110" class="d" font-size="34">Extending machine-readable zoning to form</text>
+  <g class="m" font-size="15"><text x="200" y="200">ONTOZONING · SINGAPORE</text><text x="900" y="200">DECODING URBAN FORM · VANCOUVER</text></g>
+  <path d="M200 220H700M900 220H1400" stroke="#111"/>
+  <g font-size="22">
+    <text x="200" y="280">Zoning type</text><text x="900" y="280">District</text>
+    <path d="M200 304H700M900 304H1400" stroke="#dcdcdc"/>
+    <text x="200" y="356">Land use type</text><text x="900" y="356">Building type</text>
+    <path d="M200 380H700M900 380H1400" stroke="#dcdcdc"/>
+    <text x="200" y="432">Programme type</text><text x="900" y="432">Rule · clause</text>
+    <path d="M200 456H700M900 456H1400" stroke="#dcdcdc"/>
+    <text x="200" y="508">Use quantum</text><text x="900" y="508" class="g">—</text>
+    <path d="M200 532H700M900 532H1400" stroke="#dcdcdc"/>
+  </g>
+  <rect x="200" y="556" width="500" height="100" fill="none" stroke="#9a9a9a" stroke-dasharray="6 6"/>
+  <text x="224" y="614" class="m g" font-size="16">FORM · LISTED AS FUTURE WORK</text>
+  <rect x="900" y="556" width="500" height="100" fill="#1f4dff"/>
+  <text x="924" y="600" class="w" font-size="22" font-weight="600">Parameter / form layer</text>
+  <text x="924" y="632" class="m w" font-size="14">ENVELOPE IN 3D</text>
+  <path d="M712 606H886" stroke="#111" stroke-width="1.4" marker-end="url(#arw)"/>
+  <text x="200" y="740" class="m g" font-size="13">AFTER SILVENNOINEN ET AL., 2023 · ROW PAIRING APPROXIMATE, TO BE CHECKED</text>
+  <path d="M0 846H1600" stroke="#111" stroke-width=".8"/>
+  <text x="40" y="878" class="m" font-size="14">DECODING URBAN FORM</text>
+  <text x="1560" y="878" class="m" font-size="14" text-anchor="end">06 · HOW IT’S BUILT</text>
+</svg>
+<div class="notes">
+  <div class="tc"><b>06</b> 3:15–3:40 · How it’s built</div>
+  <h2>Building on OntoZoning</h2>
+  <p class="vo">“It builds on international work on machine-readable zoning, like Singapore’s OntoZoning, and extends it to the physical form of buildings.”</p>
+  <p class="motion">rows write in as paired lines; the dashed future-work box holds a beat, then the blue form layer fills on the right.</p>
+</div>
+</section>
+
+<!-- 07 -->
+<section class="sheet">
+<svg class="fr" viewBox="0 0 1600 900" role="img" aria-label="Impact chain from added homes to trips, parking, schools and parks">
+  <rect width="1600" height="900" fill="#fff"/>
+  <text x="80" y="110" class="d" font-size="34">One change, followed outward</text>
+  <rect x="1240" y="78" width="280" height="40" fill="none" stroke="#ff5f15" stroke-width="1.5"/>
+  <text x="1380" y="104" text-anchor="middle" class="m o" font-size="14">FUTURE DEVELOPMENT</text>
+  <path d="M200 450H1400" stroke="#ff5f15" stroke-width="2" stroke-dasharray="10 9"/>
+  <circle cx="200" cy="450" r="20" fill="#1f4dff"/>
+  <g fill="#fff" stroke="#ff5f15" stroke-width="2.5"><circle cx="500" cy="450" r="20"/><circle cx="800" cy="450" r="20"/><circle cx="1100" cy="450" r="20"/><circle cx="1400" cy="450" r="20"/></g>
+  <g text-anchor="middle">
+    <text x="200" y="395" class="m b" font-size="13">TOOL OUTPUT</text>
+    <text x="500" y="395" class="m o" font-size="13">MODEL NEEDED</text><text x="800" y="395" class="m o" font-size="13">MODEL NEEDED</text>
+    <text x="1100" y="395" class="m o" font-size="13">MODEL NEEDED</text><text x="1400" y="395" class="m o" font-size="13">MODEL NEEDED</text>
+    <text x="200" y="520" class="d" font-size="30">+33 homes</text><text x="500" y="520" class="d" font-size="30">Trips</text>
+    <text x="800" y="520" class="d" font-size="30">Parking</text><text x="1100" y="520" class="d" font-size="30">Schools</text><text x="1400" y="520" class="d" font-size="30">Parks</text>
+    <text x="200" y="552" class="m g" font-size="13">W 20TH AV · EST.</text><text x="500" y="552" class="m g" font-size="13">Δ TRIPS / DAY</text>
+    <text x="800" y="552" class="m g" font-size="13">Δ DEMAND</text><text x="1100" y="552" class="m g" font-size="13">ENROLMENT / CAP.</text><text x="1400" y="552" class="m g" font-size="13">ACCESS / RESIDENT</text>
+  </g>
+  <path d="M0 846H1600" stroke="#111" stroke-width=".8"/>
+  <text x="40" y="878" class="m" font-size="14">DECODING URBAN FORM</text>
+  <text x="1560" y="878" class="m" font-size="14" text-anchor="end">07 · POTENTIAL</text>
+</svg>
+<div class="notes">
+  <div class="tc"><b>07</b> 3:40–4:05 · Potential</div>
+  <h2>The chain of impact</h2>
+  <p class="vo">“More homes mean more trips, more parking demand, more children in nearby schools, more people sharing the same parks.”</p>
+  <p class="motion">the blue figure from 03 drops onto the line; the orange dashed line extends and each node draws on its spoken word. Orange badge stays for the whole section.</p>
+</div>
+</section>
+
+<!-- 08 -->
+<section class="sheet">
+<svg class="fr" viewBox="0 0 1600 900" role="img" aria-label="City schematic with transit areas, parks and candidate blocks, and the 10,000 homes question">
+  <rect width="1600" height="900" fill="#fff"/>
+  <rect y="180" width="1600" height="666" fill="url(#blocks)"/>
+  <g fill="url(#hatch)" stroke="#111" stroke-width="1"><rect x="328" y="278" width="144" height="74"/><rect x="1128" y="98" width="144" height="74" style="display:none"/><rect x="648" y="548" width="144" height="74"/><rect x="1288" y="458" width="144" height="74"/></g>
+  <g fill="none" stroke="#1f4dff" stroke-width="1.6">
+    <circle cx="480" cy="450" r="200"/><circle cx="480" cy="450" r="100"/>
+    <circle cx="1120" cy="360" r="200"/><circle cx="1120" cy="360" r="100"/>
+    <circle cx="960" cy="630" r="200"/><circle cx="960" cy="630" r="100"/>
+  </g>
+  <g fill="#1f4dff"><circle cx="480" cy="450" r="6"/><circle cx="1120" cy="360" r="6"/><circle cx="960" cy="630" r="6"/></g>
+  <g fill="#ff5f15" opacity=".85"><rect x="488" y="368" width="144" height="74"/><rect x="328" y="458" width="144" height="74"/><rect x="1128" y="368" width="144" height="74"/><rect x="808" y="638" width="144" height="74"/><rect x="968" y="548" width="144" height="74"/></g>
+  <rect width="1600" height="180" fill="#fff"/>
+  <path d="M0 180H1600" stroke="#111" stroke-width=".8"/>
+  <text x="80" y="84" class="d" font-size="34">Where could Vancouver add 10,000 homes inside TOAs,</text>
+  <text x="80" y="132" class="d" font-size="34">keep shadow off parks and schools — and what about parking?</text>
+  <rect x="1240" y="56" width="280" height="40" fill="none" stroke="#ff5f15" stroke-width="1.5"/>
+  <text x="1380" y="82" text-anchor="middle" class="m o" font-size="14">FUTURE DEVELOPMENT</text>
+  <rect y="846" width="1600" height="54" fill="#fff"/>
+  <path d="M0 846H1600" stroke="#111" stroke-width=".8"/>
+  <text x="40" y="878" class="m" font-size="14">DECODING URBAN FORM</text>
+  <g class="m" font-size="13">
+    <circle cx="520" cy="873" r="8" fill="none" stroke="#1f4dff" stroke-width="1.6"/><text x="538" y="878">TOA</text>
+    <rect x="610" y="866" width="18" height="14" fill="url(#hatch)" stroke="#111"/><text x="638" y="878">PARK</text>
+    <rect x="720" y="866" width="18" height="14" fill="#ff5f15"/><text x="748" y="878">CANDIDATE · ILLUSTRATIVE</text>
+  </g>
+  <text x="1560" y="878" class="m" font-size="14" text-anchor="end">08 · POTENTIAL</text>
+</svg>
+<div class="notes">
+  <div class="tc"><b>08</b> 4:05–4:35 · Potential</div>
+  <h2>The bigger question</h2>
+  <p class="vo">“Where could Vancouver add ten thousand homes inside Transit-Oriented Areas, keep shadow off parks and schools — and what would that mean for parking?”</p>
+  <p class="motion">pull back from 07 into a citywide grid; rings draw from each station; parks hatch in; question types in the header; candidate blocks fill orange. Abstract grid, not real geography, so nobody reads it as a result.</p>
+</div>
+</section>
+
+<!-- 09 -->
+<section class="sheet">
+<svg class="fr" viewBox="0 0 1600 900" role="img" aria-label="Closing title card">
+  <rect width="1600" height="900" fill="#111"/>
+  <g transform="translate(518 250) scale(.36)" style="--envstroke:#fff; --lotstroke:#8a8a8a; --envfill:rgba(31,77,255,.55)"><use href="#lotAxo"/></g>
+  <text x="800" y="560" text-anchor="middle" class="d w" font-size="60">Decoding Urban Form</text>
+  <text x="800" y="620" text-anchor="middle" font-size="24" style="fill:#bdbdbd">Making zoning visible today, and a foundation for reasoning about the city tomorrow.</text>
+  <text x="800" y="760" text-anchor="middle" class="m" font-size="15" style="fill:#8a8a8a">MAP-EXPLORER-9F6R.ONRENDER.COM · GENENV</text>
+</svg>
+<div class="notes">
+  <div class="tc"><b>09</b> 4:35–4:45 · Close</div>
+  <h2>Title card</h2>
+  <p class="vo">“Decoding Urban Form: making zoning visible today — and a foundation for reasoning about the city tomorrow.”</p>
+  <p class="motion">cut to black; the envelope draws in white line, top face fills blue; title and line fade up; hold to 4:45.</p>
+</div>
+</section>
+
+<section class="open">
+  <h2>Open on this version</h2>
+  <ul>
+    <li>Real clause text and values for 01–02 (R1-1 section 4.2 is a placeholder number).</li>
+    <li>OntoZoning row pairing in 06, to check against the paper.</li>
+    <li>Any logo for 09 (team: GenEnv).</li>
+  </ul>
+</section>
+</div>
